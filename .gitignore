@@ -23,4 +23,9 @@ pnpm-debug.log*
 # jetbrains setting folder
 .idea/
 
+# 前端可视化界面设计资源/
 前端可视化界面设计资源/
+
+# 个人软件页面暂时不入库（准备上线时删除下面两行）
+src/pages/software/
+public/software/

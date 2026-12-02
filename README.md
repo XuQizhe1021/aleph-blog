@@ -5,7 +5,7 @@
 - 内容与基础能力：Markdown/MDX、KaTeX、搜索、分类浏览、响应式、深浅色主题、SEO 基础页面（sitemap/robots）
 - 视觉与交互增强：页脚动态问候（按访问者本地时间分钟级判定）、可选节日短时动效、自定义鼠标皮肤（浅/深主题下支持正常态、点击态、加载态）、主题联动滚动条、可开关的 Astro ViewTransitions、切页后主题状态自动保持
 - 内容呈现增强：目录滚动联动高亮、代码块一键复制、Mermaid 渲染（失败自动兜底）、文章页顶部阅读进度条
-- 实用工具：可收纳侧边栏（切页保持开合状态，避免“先展开后收起”闪动）、页脚站点运行时长、随机文章入口（页脚 + 404）、支持年份锚点与月份收纳的时光机页面
+- 实用工具：可收纳侧边栏（切页保持开合状态，避免“先展开后收起”闪动）、页脚站点运行时长、随机文章入口（页脚 + 404）、支持年份锚点与月份收纳的时光机页面、右下角快捷栏（回到顶部 / 回到底部 / 当前页二维码 / 打赏）
 - 社交互动：Giscus 评论（按页面类型控制，暂未完成）、链接/数字名片页面（支持后台配置排序）
 - 管理后台：文章管理、分类管理、打赏图管理、配置中心（预览/保存/发布并记录时间）；配置区采用左侧导航驱动，点击对应条目才展示右侧配置卡片，侧边栏始终展开
 
@@ -24,6 +24,7 @@ npm run dev
 npm run admin
 npm run test
 npm run build
+npm run og:image -- https://example.com/cover.png
 ```
 
 ## 内容管理
@@ -59,6 +60,29 @@ draft: false
 注意：这是静态站点，发布配置后若要线上立即生效，仍需按你的部署流程触发构建（例如 push 到 `main`）。
 
 配置中心中的“视觉参数”卡片支持直接上传鼠标皮肤文件。上传时会自动按槽位重命名到 `public/cursors/`（例如 `cursor-normal-light.*`），并回写到配置文件；可勾选“上传后自动发布到 GitHub”一键完成 commit 与 push。
+
+## 分享与 SEO（Open Graph）
+所有使用 `Layout.astro` 的页面以及独立的 `software/release` 落地页都会输出 Open Graph 标签：
+
+```html
+<meta property="og:title" content="页面标题" />
+<meta property="og:description" content="页面摘要" />
+<meta property="og:image" content="https://example.com/og-image.png" />
+<meta property="og:url" content="当前页面的完整 URL" />
+```
+
+分享图统一由 `src/site.config.ts` 的 `ogImage` 字段控制，默认使用站内 `/og-image.png`（白底黑色 aleph 图标版封面）。后续拿到最终图片链接后，可用脚本一键替换：
+
+```bash
+npm run og:image -- https://example.com/your-cover.png
+# 或交互式输入
+npm run og:image
+```
+
+脚本只修改 `ogImage` 一处配置，所有页面会自动同步；重新构建并部署后生效。微信朋友圈可能缓存旧卡片，必要时等待缓存刷新。
+
+## 右下角快捷栏
+页面右下角固定显示一条竖向工具条，从上到下依次为：回到顶部、回到底部、当前页二维码、打赏。二维码在构建期按页面规范链接生成，点击“扫码”后在左侧弹窗展示，默认不触发下载（需要保存时可右键图片另存为）。
 
 ## 新增页面与入口
 - 时光机：`/time-machine`

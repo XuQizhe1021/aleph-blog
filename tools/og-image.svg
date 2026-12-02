@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+	<rect width="1200" height="630" fill="#ffffff" />
+	<rect x="1.5" y="1.5" width="1197" height="627" rx="0" fill="none" stroke="#ececec" stroke-width="3" />
+
+	<text x="980" y="520" text-anchor="middle" font-family="Times New Roman, STIX Two Text, serif" font-size="420" font-weight="700" fill="#f4f4f4">ℵ</text>
+
+	<rect x="72" y="72" width="138" height="138" rx="36" fill="#ffffff" stroke="#0b0b0b" stroke-width="4" />
+	<text x="141" y="148" text-anchor="middle" dominant-baseline="central" font-family="Times New Roman, STIX Two Text, serif" font-size="104" font-weight="700" fill="#0b0b0b">ℵ</text>
+
+	<text x="248" y="140" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="56" font-weight="700" fill="#0b0b0b">XQZ的小屋</text>
+	<text x="250" y="190" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="26" fill="#6b7280">一个小小的个人博客</text>
+
+	<rect x="250" y="226" width="76" height="6" rx="3" fill="#0b0b0b" />
+
+	<line x1="72" y1="508" x2="1128" y2="508" stroke="#e5e7eb" stroke-width="2" />
+	<text x="72" y="558" font-family="Space Grotesk, Microsoft YaHei, sans-serif" font-size="22" letter-spacing="1" fill="#9ca3af">ALEPH BLANC · 个人博客</text>
+	<text x="1128" y="558" text-anchor="end" font-family="Space Grotesk, Microsoft YaHei, sans-serif" font-size="22" letter-spacing="2" fill="#9ca3af">ALEPH-BLOG</text>
+</svg>

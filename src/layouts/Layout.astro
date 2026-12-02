@@ -1,12 +1,13 @@
 ---
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import RewardPanel from '../components/RewardPanel.astro';
+import PageDock from '../components/PageDock.astro';
 import SidebarWidgets from '../components/SidebarWidgets.astro';
 import { siteConfig } from '../site.config';
 import '../styles/global.css';
 import 'katex/dist/katex.min.css';
 import { withBase } from '../utils/paths';
+import { getCanonicalUrl, getOgImageUrl } from '../utils/seo';
 import { ClientRouter } from 'astro:transitions';
 import { getSiteSettings } from '../config/site-settings';
 
@@ -14,14 +15,17 @@ type Props = {
 	title?: string;
 	description?: string;
 	wide?: boolean;
+	ogType?: 'website' | 'article';
 };
 
-const { title, description, wide = false } = Astro.props;
+const { title, description, wide = false, ogType = 'website' } = Astro.props;
 const siteSettings = await getSiteSettings();
 const pageTitle = title ? `${title} · ${siteConfig.title}` : siteConfig.title;
-const pageDescription = description ?? siteConfig.description;
+const shareTitle = title || siteConfig.title;
+const pageDescription = description || siteConfig.description;
 const analyticsBaseUrl = withBase('/');
-const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : Astro.url.toString();
+const canonicalUrl = getCanonicalUrl(Astro.url, Astro.site);
+const ogImageUrl = getOgImageUrl(Astro.url, Astro.site, import.meta.env.BASE_URL);
 const vtDuration = `${siteSettings.site_theme_tweaks.viewTransitionDurationMs}ms`;
 const vtEasing = siteSettings.site_theme_tweaks.viewTransitionEasing;
 ---
@@ -32,7 +36,8 @@ const vtEasing = siteSettings.site_theme_tweaks.viewTransitionEasing;
 		<meta charset="UTF-8" />
 		<script is:inline>document.documentElement.classList.add('js');</script>
 		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+		{/* 版本号用于让浏览器尽快刷新缓存中的旧图标。 */}
+		<link rel="icon" type="image/svg+xml" href={`${withBase('/favicon.svg')}?v=2`} />
 		<link rel="canonical" href={canonicalUrl} />
 		<meta name="generator" content={Astro.generator} />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -43,6 +48,21 @@ const vtEasing = siteSettings.site_theme_tweaks.viewTransitionEasing;
 		/>
 		<title>{pageTitle}</title>
 		<meta name="description" content={pageDescription} />
+		<meta name="author" content={siteConfig.author} />
+
+		<!-- Open Graph：微信朋友圈等社交平台分享卡片。 -->
+		<meta property="og:type" content={ogType} />
+		<meta property="og:site_name" content={siteConfig.title} />
+		<meta property="og:locale" content="zh_CN" />
+		<meta property="og:title" content={shareTitle} />
+		<meta property="og:description" content={pageDescription} />
+		{ogImageUrl ? <meta property="og:image" content={ogImageUrl} /> : null}
+		{ogImageUrl ? <meta property="og:image:alt" content={shareTitle} /> : null}
+		<meta property="og:url" content={canonicalUrl} />
+		<meta name="twitter:card" content={ogImageUrl ? 'summary_large_image' : 'summary'} />
+		<meta name="twitter:title" content={shareTitle} />
+		<meta name="twitter:description" content={pageDescription} />
+		{ogImageUrl ? <meta name="twitter:image" content={ogImageUrl} /> : null}
 		{siteSettings.site_features.visual.viewTransitions ? <ClientRouter /> : null}
 		<style is:inline>
 			:root {
@@ -429,7 +449,7 @@ const vtEasing = siteSettings.site_theme_tweaks.viewTransitionEasing;
 				<slot />
 			</main>
 			<SiteFooter />
-			<RewardPanel />
+			<PageDock qrValue={canonicalUrl} />
 			<SidebarWidgets />
 		</div>
 		<script is:inline>

@@ -6,7 +6,6 @@ export type SiteFeatureGroups = {
 	visual: {
 		dynamicFooterGreeting: boolean;
 		festivalEffect: boolean;
-		customCursor: boolean;
 		viewTransitions: boolean;
 	};
 	content: {
@@ -51,12 +50,6 @@ export type SiteTexts = {
 export type SiteThemeTweaks = {
 	viewTransitionDurationMs: number;
 	viewTransitionEasing: string;
-	cursorNormalLight: string;
-	cursorNormalDark: string;
-	cursorClickLight: string;
-	cursorClickDark: string;
-	cursorLoadingLight: string;
-	cursorLoadingDark: string;
 	greetingMorningEndHour: number;
 	greetingNoonEndHour: number;
 	greetingAfternoonEndHour: number;
@@ -115,7 +108,6 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
 		visual: {
 			dynamicFooterGreeting: true,
 			festivalEffect: false,
-			customCursor: false,
 			viewTransitions: false,
 		},
 		content: {
@@ -158,12 +150,6 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
 	site_theme_tweaks: {
 		viewTransitionDurationMs: 260,
 		viewTransitionEasing: 'ease',
-		cursorNormalLight: 'auto',
-		cursorNormalDark: 'auto',
-		cursorClickLight: 'pointer',
-		cursorClickDark: 'pointer',
-		cursorLoadingLight: 'progress',
-		cursorLoadingDark: 'progress',
 		greetingMorningEndHour: 11,
 		greetingNoonEndHour: 14,
 		greetingAfternoonEndHour: 18,
@@ -235,10 +221,6 @@ export function normalizeSiteSettings(input: unknown): SiteSettings {
 				festivalEffect: asBoolean(
 					f.visual?.festivalEffect,
 					DEFAULT_SITE_SETTINGS.site_features.visual.festivalEffect
-				),
-				customCursor: asBoolean(
-					f.visual?.customCursor,
-					DEFAULT_SITE_SETTINGS.site_features.visual.customCursor
 				),
 				viewTransitions: asBoolean(
 					f.visual?.viewTransitions,
@@ -316,34 +298,6 @@ export function normalizeSiteSettings(input: unknown): SiteSettings {
 			viewTransitionEasing: asString(
 				tt.viewTransitionEasing,
 				DEFAULT_SITE_SETTINGS.site_theme_tweaks.viewTransitionEasing
-			),
-			// 兼容历史字段 cursorLight/cursorDark，并优先使用新的三态字段。
-			cursorNormalLight: asString(
-				tt.cursorNormalLight,
-				asString(
-					(tt as Partial<{ cursorLight: string }>).cursorLight,
-					DEFAULT_SITE_SETTINGS.site_theme_tweaks.cursorNormalLight
-				)
-			),
-			cursorNormalDark: asString(
-				tt.cursorNormalDark,
-				asString(
-					(tt as Partial<{ cursorDark: string }>).cursorDark,
-					DEFAULT_SITE_SETTINGS.site_theme_tweaks.cursorNormalDark
-				)
-			),
-			cursorClickLight: asString(
-				tt.cursorClickLight,
-				DEFAULT_SITE_SETTINGS.site_theme_tweaks.cursorClickLight
-			),
-			cursorClickDark: asString(tt.cursorClickDark, DEFAULT_SITE_SETTINGS.site_theme_tweaks.cursorClickDark),
-			cursorLoadingLight: asString(
-				tt.cursorLoadingLight,
-				DEFAULT_SITE_SETTINGS.site_theme_tweaks.cursorLoadingLight
-			),
-			cursorLoadingDark: asString(
-				tt.cursorLoadingDark,
-				DEFAULT_SITE_SETTINGS.site_theme_tweaks.cursorLoadingDark
 			),
 			greetingMorningEndHour: asNumber(
 				tt.greetingMorningEndHour,

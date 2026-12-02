@@ -146,7 +146,7 @@ const enableGiscus = shouldEnableGiscus(settings, 'post');
 		height: 3px;
 		z-index: 140;
 		pointer-events: none;
-		background: color-mix(in oklab, var(--panel-strong), transparent 80%);
+		background: var(--border);
 	}
 
 	.reading-progress-bar {
@@ -154,12 +154,7 @@ const enableGiscus = shouldEnableGiscus(settings, 'post');
 		width: 100%;
 		transform: scaleX(0);
 		transform-origin: left center;
-		background: linear-gradient(
-			90deg,
-			color-mix(in oklab, var(--accent), white 8%),
-			color-mix(in oklab, var(--accent2), var(--accent) 32%)
-		);
-		box-shadow: 0 0 12px color-mix(in oklab, var(--accent), transparent 62%);
+		background: var(--text);
 		transition: transform 90ms linear;
 	}
 
@@ -230,7 +225,7 @@ const enableGiscus = shouldEnableGiscus(settings, 'post');
 		display: flex;
 		align-items: center;
 		gap: 16px;
-		box-shadow: 0 12px 30px color-mix(in oklab, var(--bg), transparent 30%);
+		box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
 	}
 
 	.article-head.is-stuck .article-title {
@@ -271,7 +266,8 @@ const enableGiscus = shouldEnableGiscus(settings, 'post');
 		gap: 14px;
 		align-content: start;
 		min-width: 0;
-		max-width: 760px;
+		width: 100%;
+		max-width: none;
 	}
 
 	.prose {

@@ -348,7 +348,7 @@ if (settings.site_features.tools.timeMachine) navItems.push({ href: '/time-machi
 		display: flex;
 		flex-direction: column;
 		border-right: 1px solid var(--border);
-		background: color-mix(in oklab, var(--bg), transparent 2%);
+		background: var(--bg);
 		transition: width 240ms cubic-bezier(0.34, 1.3, 0.64, 1);
 	}
 
@@ -388,7 +388,7 @@ if (settings.site_features.tools.timeMachine) navItems.push({ href: '/time-machi
 
 	.dock-toggle:hover {
 		color: var(--text);
-		background: color-mix(in oklab, var(--panel-strong), transparent 30%);
+		background: var(--panel-strong);
 	}
 
 	.dock-chev {
@@ -415,7 +415,7 @@ if (settings.site_features.tools.timeMachine) navItems.push({ href: '/time-machi
 		gap: 4px;
 	}
 
-	/* 功能页导航气泡：跟随激活项滑动，沿用现有渐变。 */
+	/* 功能页导航气泡：跟随激活项滑动，使用中性灰底色。 */
 	.dock-bubble {
 		position: absolute;
 		left: 0;
@@ -423,12 +423,8 @@ if (settings.site_features.tools.timeMachine) navItems.push({ href: '/time-machi
 		width: 100%;
 		height: 40px;
 		border-radius: 12px;
-		border: 1px solid color-mix(in oklab, var(--accent), var(--border) 30%);
-		background: linear-gradient(
-			90deg,
-			color-mix(in oklab, var(--accent), transparent 78%),
-			transparent
-		);
+		border: 1px solid var(--border);
+		background: var(--panel-strong);
 		pointer-events: none;
 		z-index: 0;
 		transition:
@@ -458,7 +454,7 @@ if (settings.site_features.tools.timeMachine) navItems.push({ href: '/time-machi
 	.dock-item:hover {
 		color: var(--text);
 		text-decoration: none;
-		background: color-mix(in oklab, var(--panel-strong), transparent 30%);
+		background: var(--panel-strong);
 	}
 
 	.dock-item[data-active='1'] {
@@ -508,7 +504,7 @@ if (settings.site_features.tools.timeMachine) navItems.push({ href: '/time-machi
 		justify-content: center;
 		border-radius: 999px;
 		border: 1px solid var(--border);
-		background: color-mix(in oklab, var(--panel-strong), transparent 20%);
+		background: var(--panel-strong);
 		color: var(--muted);
 		font-size: 11px;
 		font-variant-numeric: tabular-nums;
@@ -534,7 +530,7 @@ if (settings.site_features.tools.timeMachine) navItems.push({ href: '/time-machi
 		box-sizing: border-box;
 		border-radius: 12px;
 		border: 1px solid var(--border);
-		background: color-mix(in oklab, var(--panel-strong), transparent 26%);
+		background: var(--panel-strong);
 	}
 
 	.seg-bubble {
@@ -544,12 +540,8 @@ if (settings.site_features.tools.timeMachine) navItems.push({ href: '/time-machi
 		width: 0;
 		height: 0;
 		border-radius: 9px;
-		background: linear-gradient(
-			90deg,
-			color-mix(in oklab, var(--accent), transparent 10%),
-			color-mix(in oklab, var(--accent2), transparent 20%)
-		);
-		box-shadow: 0 6px 16px color-mix(in oklab, var(--accent), transparent 72%);
+		background: var(--text);
+		box-shadow: none;
 		transition:
 			left 300ms cubic-bezier(0.34, 1.56, 0.64, 1),
 			top 300ms cubic-bezier(0.34, 1.56, 0.64, 1),
@@ -578,7 +570,11 @@ if (settings.site_features.tools.timeMachine) navItems.push({ href: '/time-machi
 	}
 
 	.theme-seg .seg-opt.is-active {
-		color: var(--text);
+		color: var(--bg);
+	}
+
+	.theme-seg .seg-opt.is-active:hover {
+		color: var(--bg);
 	}
 
 	.dock-widget {
@@ -592,7 +588,7 @@ if (settings.site_features.tools.timeMachine) navItems.push({ href: '/time-machi
 		padding: 8px 10px;
 		border-radius: 12px;
 		border: 1px solid var(--border);
-		background: color-mix(in oklab, var(--panel-strong), transparent 30%);
+		background: var(--panel-strong);
 		color: var(--text);
 		font: inherit;
 		text-align: left;
@@ -603,7 +599,7 @@ if (settings.site_features.tools.timeMachine) navItems.push({ href: '/time-machi
 	}
 
 	.dock-widget:hover {
-		border-color: color-mix(in oklab, var(--accent), var(--border) 30%);
+		border-color: var(--muted);
 	}
 
 	.dock-widget-icon {
@@ -639,9 +635,8 @@ if (settings.site_features.tools.timeMachine) navItems.push({ href: '/time-machi
 		padding: 10px 12px;
 		border-radius: 12px;
 		border: 1px solid var(--border);
-		background: color-mix(in oklab, var(--panel-strong), transparent 6%);
+		background: var(--panel-strong);
 		box-shadow: var(--shadow);
-		backdrop-filter: blur(16px);
 		opacity: 0;
 		transform: translateX(-6px);
 		pointer-events: none;
@@ -709,7 +704,7 @@ if (settings.site_features.tools.timeMachine) navItems.push({ href: '/time-machi
 			width: 240px;
 			transform: translateX(-105%);
 			transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
-			box-shadow: 20px 0 60px color-mix(in oklab, var(--bg), transparent 20%);
+			box-shadow: 20px 0 60px rgba(0, 0, 0, 0.22);
 		}
 
 		html[data-sidebar-open='1'] .dock {

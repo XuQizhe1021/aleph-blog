@@ -9,7 +9,7 @@ const categories = getCategories(post);
 const primaryCategory = getPrimaryCategory(post);
 ---
 
-<article class="post-card panel spot">
+<article class="post-card panel">
 	<div class="meta">
 		<a class="title" href={withBase(`/posts/${post.slug}`)}>{post.data.title}</a>
 		<div class="sub muted">
@@ -41,7 +41,7 @@ const primaryCategory = getPrimaryCategory(post);
 	}
 
 	.post-card:hover {
-		border-color: color-mix(in oklab, var(--accent), var(--border) 30%);
+		border-color: var(--muted);
 		transform: translateY(-2px);
 	}
 
@@ -55,7 +55,7 @@ const primaryCategory = getPrimaryCategory(post);
 
 	.title:hover {
 		text-decoration: underline;
-		text-decoration-color: color-mix(in oklab, var(--accent), transparent 55%);
+		text-decoration-color: var(--muted);
 	}
 
 	.sub {

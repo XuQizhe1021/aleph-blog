@@ -125,22 +125,7 @@ const categories = getCategorySummaries(posts);
 
 	.cat:hover {
 		text-decoration: none;
-		border-color: color-mix(in oklab, var(--accent), var(--border) 30%);
-	}
-
-	/* 分类卡片右上角一抹淡色光晕，增强层级。 */
-	.cat::after {
-		content: '';
-		position: absolute;
-		inset: 0;
-		pointer-events: none;
-		background: radial-gradient(circle at 100% 0%, color-mix(in oklab, var(--accent), transparent 88%), transparent 46%);
-		opacity: 0;
-		transition: opacity 180ms ease;
-	}
-
-	.cat:hover::after {
-		opacity: 1;
+		border-color: var(--muted);
 	}
 
 	.cat-count {
@@ -148,7 +133,7 @@ const categories = getCategorySummaries(posts);
 		font-weight: 800;
 		line-height: 1;
 		letter-spacing: -0.02em;
-		color: color-mix(in oklab, var(--accent), var(--text) 18%);
+		color: var(--text);
 	}
 
 	.cat-name {

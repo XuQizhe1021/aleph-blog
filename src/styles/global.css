@@ -1,20 +1,20 @@
 :root {
-	--bg: #0b1020;
-	--panel: rgba(255, 255, 255, 0.06);
-	--panel-strong: rgba(255, 255, 255, 0.1);
-	--text: rgba(255, 255, 255, 0.92);
-	--muted: rgba(255, 255, 255, 0.72);
-	--border: rgba(255, 255, 255, 0.12);
-	--accent: #7c3aed;
-	--accent2: #a78bfa;
-	--shadow: 0 18px 60px rgba(6, 7, 16, 0.45);
-	--radius: 14px;
+	--bg: #0d0d0d;
+	--panel: #141414;
+	--panel-strong: #1c1c1c;
+	--text: #f2f2f2;
+	--muted: #a3a3a3;
+	--border: #2c2c2c;
+	--accent: #f2f2f2;
+	--accent2: #8a8a8a;
+	--shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+	--radius: 12px;
 	--code-scroll-track: rgba(255, 255, 255, 0.08);
 	--code-scroll-thumb: rgba(255, 255, 255, 0.28);
 	--code-scroll-thumb-hover: rgba(255, 255, 255, 0.42);
-	--site-scroll-track: color-mix(in oklab, var(--panel-strong), transparent 38%);
-	--site-scroll-thumb: color-mix(in oklab, var(--accent), var(--panel-strong) 58%);
-	--site-scroll-thumb-hover: color-mix(in oklab, var(--accent2), var(--accent) 45%);
+	--site-scroll-track: #1a1a1a;
+	--site-scroll-thumb: #3d3d3d;
+	--site-scroll-thumb-hover: #5a5a5a;
 	--font-display:
 		'Space Grotesk', 'Noto Sans SC', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
 		'PingFang SC', 'Microsoft YaHei', sans-serif;
@@ -27,21 +27,21 @@
 }
 
 :root[data-theme='light'] {
-	--bg: #f7f7fb;
-	--panel: rgba(255, 255, 255, 0.85);
-	--panel-strong: rgba(255, 255, 255, 1);
-	--text: rgba(18, 20, 26, 0.92);
-	--muted: rgba(18, 20, 26, 0.68);
-	--border: rgba(18, 20, 26, 0.12);
-	--accent: #6d28d9;
-	--accent2: #8b5cf6;
-	--shadow: 0 18px 60px rgba(20, 24, 45, 0.15);
-	--code-scroll-track: rgba(18, 20, 26, 0.08);
-	--code-scroll-thumb: rgba(18, 20, 26, 0.28);
-	--code-scroll-thumb-hover: rgba(18, 20, 26, 0.42);
-	--site-scroll-track: color-mix(in oklab, var(--panel-strong), transparent 35%);
-	--site-scroll-thumb: color-mix(in oklab, var(--accent), var(--panel-strong) 62%);
-	--site-scroll-thumb-hover: color-mix(in oklab, var(--accent2), var(--accent) 42%);
+	--bg: #f5f5f5;
+	--panel: #ffffff;
+	--panel-strong: #efefef;
+	--text: #141414;
+	--muted: #666666;
+	--border: #dedede;
+	--accent: #141414;
+	--accent2: #6b6b6b;
+	--shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
+	--code-scroll-track: rgba(18, 18, 18, 0.08);
+	--code-scroll-thumb: rgba(18, 18, 18, 0.28);
+	--code-scroll-thumb-hover: rgba(18, 18, 18, 0.42);
+	--site-scroll-track: #e6e6e6;
+	--site-scroll-thumb: #bdbdbd;
+	--site-scroll-thumb-hover: #8f8f8f;
 }
 
 html,
@@ -116,42 +116,6 @@ time {
 	font-variant-numeric: tabular-nums;
 }
 
-/* 自定义鼠标皮肤：按主题写入 CSS 变量，统一覆盖普通/点击/加载三种形态。 */
-html[data-cursor-enabled='1'],
-html[data-cursor-enabled='1'] body,
-html[data-cursor-enabled='1'] body *,
-html[data-cursor-enabled='1'] body *::before,
-html[data-cursor-enabled='1'] body *::after {
-	cursor: var(--site-cursor-normal, auto);
-}
-
-html[data-cursor-enabled='1']
-	:is(a, button, [role='button'], input, textarea, select, summary, label[for], .btn, .item):hover {
-	cursor: var(--site-cursor-click, pointer) !important;
-}
-
-html[data-cursor-enabled='1']
-	:is(a, button, [role='button'], input, textarea, select, summary, label[for], .btn, .item):active {
-	cursor: var(--site-cursor-click, pointer) !important;
-}
-
-html[data-cursor-enabled='1'][data-site-loading='1'],
-html[data-cursor-enabled='1'][data-site-loading='1'] * {
-	cursor: var(--site-cursor-loading, progress) !important;
-}
-
-body::before {
-	content: '';
-	position: fixed;
-	inset: 0;
-	pointer-events: none;
-	z-index: -1;
-	background:
-		radial-gradient(1000px 560px at 12% -8%, color-mix(in oklab, var(--accent), transparent 88%), transparent 62%),
-		radial-gradient(880px 520px at 96% 4%, color-mix(in oklab, var(--accent2), transparent 90%), transparent 58%),
-		radial-gradient(760px 480px at 50% 108%, color-mix(in oklab, var(--accent), transparent 91%), transparent 60%);
-}
-
 /* 极淡的噪点纹理，打破纯色背景的扁平感。 */
 body::after {
 	content: '';
@@ -159,7 +123,7 @@ body::after {
 	inset: 0;
 	pointer-events: none;
 	z-index: -1;
-	opacity: 0.04;
+	opacity: 0.025;
 	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 	background-size: 140px 140px;
 }
@@ -171,7 +135,12 @@ a {
 
 a:hover {
 	text-decoration: underline;
-	text-decoration-color: color-mix(in oklab, var(--accent), transparent 65%);
+	text-decoration-color: var(--muted);
+}
+
+::selection {
+	background: var(--text);
+	color: var(--bg);
 }
 
 .app-shell {
@@ -214,7 +183,6 @@ a:hover {
 	border: 1px solid var(--border);
 	border-radius: var(--radius);
 	box-shadow: var(--shadow);
-	backdrop-filter: blur(18px);
 }
 
 .btn {
@@ -225,7 +193,7 @@ a:hover {
 	padding: 0 12px;
 	border-radius: 999px;
 	border: 1px solid var(--border);
-	background: color-mix(in oklab, var(--panel-strong), transparent 15%);
+	background: var(--panel-strong);
 	color: var(--text);
 	cursor: pointer;
 	transition:
@@ -236,7 +204,7 @@ a:hover {
 }
 
 .btn:hover {
-	border-color: color-mix(in oklab, var(--accent), var(--border) 40%);
+	border-color: var(--muted);
 }
 
 .btn:active {
@@ -244,7 +212,7 @@ a:hover {
 }
 
 :focus-visible {
-	outline: 2px solid color-mix(in oklab, var(--accent), transparent 30%);
+	outline: 2px solid var(--muted);
 	outline-offset: 2px;
 	border-radius: 4px;
 }
@@ -260,7 +228,7 @@ a:hover {
 	padding: 0 10px;
 	border-radius: 999px;
 	border: 1px solid var(--border);
-	background: color-mix(in oklab, var(--panel-strong), transparent 20%);
+	background: var(--panel-strong);
 	color: var(--muted);
 	font-size: 12px;
 }
@@ -286,9 +254,9 @@ a:hover {
 
 .prose pre {
 	padding: 14px 16px;
-	border-radius: 14px;
+	border-radius: 12px;
 	border: 1px solid var(--border);
-	background: color-mix(in oklab, var(--panel-strong), transparent 25%);
+	background: var(--panel-strong);
 	overflow-x: auto;
 	position: relative;
 	scrollbar-width: thin;
@@ -333,7 +301,7 @@ a:hover {
 	padding: 0 10px;
 	border-radius: 999px;
 	border: 1px solid var(--border);
-	background: color-mix(in oklab, var(--panel-strong), transparent 10%);
+	background: var(--panel);
 	color: var(--muted);
 	cursor: pointer;
 	font-size: 12px;
@@ -342,7 +310,12 @@ a:hover {
 
 .code-copy-btn:hover {
 	color: var(--text);
-	border-color: color-mix(in oklab, var(--accent), var(--border) 35%);
+	border-color: var(--muted);
+}
+
+.mermaid {
+	overflow-x: auto;
+	filter: grayscale(1);
 }
 
 .mermaid-fallback {
@@ -355,10 +328,7 @@ a:hover {
 	inset: 0;
 	pointer-events: none;
 	z-index: 500;
-	background:
-		radial-gradient(circle at 15% 15%, rgba(124, 58, 237, 0.22), transparent 30%),
-		radial-gradient(circle at 85% 18%, rgba(167, 139, 250, 0.2), transparent 32%),
-		radial-gradient(circle at 50% 82%, rgba(139, 92, 246, 0.16), transparent 28%);
+	background: rgba(128, 128, 128, 0.12);
 	animation: festival-fade 1.8s ease forwards;
 }
 
@@ -377,8 +347,8 @@ a:hover {
 .prose blockquote {
 	margin: 16px 0;
 	padding: 12px 14px;
-	border-left: 3px solid color-mix(in oklab, var(--accent), transparent 35%);
-	background: color-mix(in oklab, var(--panel-strong), transparent 35%);
+	border-left: 3px solid var(--muted);
+	background: var(--panel-strong);
 	border-radius: 12px;
 }
 
@@ -403,7 +373,7 @@ a:hover {
 	padding: 4px;
 	border-radius: 999px;
 	border: 1px solid var(--border);
-	background: color-mix(in oklab, var(--panel-strong), transparent 24%);
+	background: var(--panel-strong);
 }
 
 .seg-bubble {
@@ -413,12 +383,8 @@ a:hover {
 	bottom: 4px;
 	width: 0;
 	border-radius: 999px;
-	background: linear-gradient(
-		90deg,
-		color-mix(in oklab, var(--accent), transparent 12%),
-		color-mix(in oklab, var(--accent2), transparent 24%)
-	);
-	box-shadow: 0 6px 16px color-mix(in oklab, var(--accent), transparent 72%);
+	background: var(--text);
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
 	transition:
 		transform 360ms cubic-bezier(0.34, 1.56, 0.64, 1),
 		width 360ms cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -444,8 +410,12 @@ a:hover {
 }
 
 .seg-opt.is-active {
-	color: var(--text);
+	color: var(--bg);
 	font-weight: 600;
+}
+
+.seg-opt.is-active:hover {
+	color: var(--bg);
 }
 
 /* 滚动进入渐显（配合 JS 加 .is-in）。仅在启用 JS 时隐藏，避免无 JS 内容不可见。 */
@@ -468,30 +438,6 @@ html.js .reveal.is-in {
 		transform: none;
 		transition: none;
 	}
-}
-
-/* 聚光灯边框：鼠标跟随的高亮光晕。 */
-.spot {
-	position: relative;
-}
-
-.spot::after {
-	content: '';
-	position: absolute;
-	inset: 0;
-	border-radius: inherit;
-	pointer-events: none;
-	opacity: 0;
-	transition: opacity 220ms ease;
-	background: radial-gradient(
-		220px circle at var(--mx, 50%) var(--my, 50%),
-		color-mix(in oklab, var(--accent), transparent 86%),
-		transparent 70%
-	);
-}
-
-.spot:hover::after {
-	opacity: 1;
 }
 
 /* 主题切换的平滑过渡。 */

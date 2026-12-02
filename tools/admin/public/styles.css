@@ -1,14 +1,14 @@
-:root {
-	--bg: #0e1013;
-	--panel: rgba(255, 255, 255, 0.03);
-	--panel-strong: rgba(255, 255, 255, 0.06);
-	--text: rgba(255, 255, 255, 0.9);
-	--muted: rgba(255, 255, 255, 0.58);
-	--border: rgba(255, 255, 255, 0.1);
-	--accent: #6366f1;
-	--accent2: #818cf8;
-	--shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
-	--radius: 14px;
+﻿:root {
+	--bg: #0d0d0d;
+	--panel: #141414;
+	--panel-strong: #1c1c1c;
+	--text: #f2f2f2;
+	--muted: #a3a3a3;
+	--border: #2c2c2c;
+	--accent: #f2f2f2;
+	--accent2: #8a8a8a;
+	--shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+	--radius: 12px;
 	--font-display:
 		'Space Grotesk', 'Noto Sans SC', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
 		'PingFang SC', 'Microsoft YaHei', sans-serif;
@@ -21,15 +21,15 @@
 }
 
 :root[data-theme='light'] {
-	--bg: #f6f7f9;
-	--panel: rgba(255, 255, 255, 0.85);
-	--panel-strong: #ffffff;
-	--text: rgba(20, 23, 30, 0.92);
-	--muted: rgba(20, 23, 30, 0.6);
-	--border: rgba(20, 23, 30, 0.1);
-	--accent: #4f5de0;
-	--accent2: #6366f1;
-	--shadow: 0 12px 40px rgba(20, 23, 30, 0.08);
+	--bg: #f5f5f5;
+	--panel: #ffffff;
+	--panel-strong: #efefef;
+	--text: #141414;
+	--muted: #666666;
+	--border: #dedede;
+	--accent: #141414;
+	--accent2: #6b6b6b;
+	--shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
 }
 
 * {
@@ -94,7 +94,6 @@ a {
 	border: 1px solid var(--border);
 	border-radius: var(--radius);
 	box-shadow: var(--shadow);
-	backdrop-filter: blur(18px);
 }
 
 .btn {
@@ -105,7 +104,7 @@ a {
 	padding: 0 12px;
 	border-radius: 999px;
 	border: 1px solid var(--border);
-	background: color-mix(in oklab, var(--panel-strong), transparent 15%);
+	background: var(--panel-strong);
 	color: var(--text);
 	cursor: pointer;
 	font-size: 13px;
@@ -122,7 +121,7 @@ a {
 }
 
 .btn:hover:not(:disabled) {
-	border-color: color-mix(in oklab, var(--accent), var(--border) 40%);
+	border-color: var(--muted);
 }
 
 .btn:active:not(:disabled) {
@@ -130,7 +129,7 @@ a {
 }
 
 .btn.danger:hover:not(:disabled) {
-	border-color: rgba(239, 68, 68, 0.75);
+	border-color: var(--text);
 }
 
 .input {
@@ -139,23 +138,23 @@ a {
 	padding: 0 14px;
 	border-radius: 999px;
 	border: 1px solid var(--border);
-	background: color-mix(in oklab, var(--panel-strong), transparent 10%);
+	background: var(--panel-strong);
 	color: var(--text);
 	outline: none;
 }
 
 .input:focus {
-	border-color: color-mix(in oklab, var(--accent), var(--border) 20%);
-	box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent), transparent 86%);
+	border-color: var(--muted);
+	box-shadow: 0 0 0 4px rgba(128, 128, 128, 0.14);
 }
 
 .textarea {
 	width: 100%;
 	min-height: 90px;
 	padding: 10px 14px;
-	border-radius: 14px;
+	border-radius: 12px;
 	border: 1px solid var(--border);
-	background: color-mix(in oklab, var(--panel-strong), transparent 10%);
+	background: var(--panel-strong);
 	color: var(--text);
 	outline: none;
 	resize: vertical;
@@ -164,8 +163,8 @@ a {
 }
 
 .textarea:focus {
-	border-color: color-mix(in oklab, var(--accent), var(--border) 20%);
-	box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent), transparent 86%);
+	border-color: var(--muted);
+	box-shadow: 0 0 0 4px rgba(128, 128, 128, 0.14);
 }
 
 .shell {
@@ -182,8 +181,7 @@ a {
 	gap: 12px;
 	padding: 0 16px;
 	border-bottom: 1px solid var(--border);
-	background: color-mix(in oklab, var(--panel-strong), transparent 25%);
-	backdrop-filter: blur(16px);
+	background: var(--panel);
 	position: sticky;
 	top: 0;
 	z-index: 10;
@@ -204,8 +202,7 @@ a {
 .modal-backdrop {
 	position: absolute;
 	inset: 0;
-	background: rgba(0, 0, 0, 0.45);
-	backdrop-filter: blur(6px);
+	background: rgba(0, 0, 0, 0.5);
 }
 
 .modal-panel {
@@ -258,14 +255,14 @@ a {
 	padding: 0 14px;
 	border-radius: 999px;
 	border: 1px solid var(--border);
-	background: color-mix(in oklab, var(--panel-strong), transparent 10%);
+	background: var(--panel-strong);
 	color: var(--text);
 	outline: none;
 }
 
 .select:focus {
-	border-color: color-mix(in oklab, var(--accent), var(--border) 20%);
-	box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent), transparent 86%);
+	border-color: var(--muted);
+	box-shadow: 0 0 0 4px rgba(128, 128, 128, 0.14);
 }
 
 .inline {
@@ -286,9 +283,9 @@ a {
 	gap: 10px;
 	align-items: center;
 	padding: 10px;
-	border-radius: 14px;
+	border-radius: 12px;
 	border: 1px solid var(--border);
-	background: color-mix(in oklab, var(--panel-strong), transparent 18%);
+	background: var(--panel-strong);
 }
 
 .table-row .name {
@@ -375,7 +372,7 @@ a {
 	gap: 2px;
 }
 
-/* 滑动气泡：跟随激活项移动，模拟软件侧边栏的选中态。 */
+/* 婊戝姩姘旀场锛氳窡闅忔縺娲婚」绉诲姩锛屾ā鎷熻蒋浠朵晶杈规爮鐨勯€変腑鎬併€?*/
 .nav-bubble {
 	position: absolute;
 	left: 0;
@@ -383,8 +380,8 @@ a {
 	width: 100%;
 	height: 40px;
 	border-radius: 12px;
-	background: color-mix(in oklab, var(--accent), transparent 82%);
-	box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent), transparent 76%);
+	background: var(--panel-strong);
+	box-shadow: inset 0 0 0 1px var(--border);
 	pointer-events: none;
 	z-index: 0;
 	transition:
@@ -407,7 +404,7 @@ a {
 }
 
 .admin-nav-item:hover {
-	background: color-mix(in oklab, var(--panel-strong), transparent 35%);
+	background: var(--panel-strong);
 	color: var(--text);
 }
 
@@ -610,7 +607,7 @@ a {
 	padding: 12px;
 	border: 1px solid var(--border);
 	border-radius: 12px;
-	background: color-mix(in oklab, var(--panel-strong), transparent 22%);
+	background: var(--panel-strong);
 	display: grid;
 	gap: 10px;
 }
@@ -619,7 +616,7 @@ a {
 	padding: 12px;
 	border: 1px solid var(--border);
 	border-radius: 12px;
-	background: color-mix(in oklab, var(--panel-strong), transparent 20%);
+	background: var(--panel-strong);
 	display: grid;
 	gap: 10px;
 }
@@ -743,7 +740,7 @@ a {
 	padding: 12px;
 	border-radius: 14px;
 	border: 1px solid var(--border);
-	background: color-mix(in oklab, var(--panel-strong), transparent 25%);
+	background: var(--panel-strong);
 	overflow: auto;
 	max-height: calc(100vh - 220px);
 	font-family: var(--mono);
@@ -757,7 +754,7 @@ a {
 	padding: 12px;
 	border-radius: 14px;
 	border: 1px solid var(--border);
-	background: color-mix(in oklab, var(--panel-strong), transparent 25%);
+	background: var(--panel-strong);
 	max-height: calc(100vh - 220px);
 	overflow: auto;
 	min-width: 0;

@@ -21,6 +21,52 @@ if (process.env.SITE_URL) {
 	site = `https://${repoOwner}.github.io`;
 }
 
+// 单色代码高亮：只使用黑、白、灰，避免语法高亮重新引入彩色。
+/** @type {import('@shikijs/types').ThemeRegistration} */
+const monochromeCodeTheme = {
+	name: 'monochrome',
+	type: 'dark',
+	colors: {
+		'editor.background': '#1c1c1c',
+		'editor.foreground': '#f2f2f2',
+	},
+	tokenColors: [
+		{ settings: { foreground: '#f2f2f2' } },
+		{
+			scope: ['comment', 'punctuation.definition.comment'],
+			settings: { foreground: '#7a7a7a', fontStyle: 'italic' },
+		},
+		{
+			scope: ['keyword', 'storage.type', 'storage.modifier', 'keyword.control'],
+			settings: { foreground: '#ffffff', fontStyle: 'bold' },
+		},
+		{
+			scope: ['string', 'string.quoted', 'constant.other.symbol'],
+			settings: { foreground: '#bdbdbd' },
+		},
+		{
+			scope: ['constant.numeric', 'constant.language', 'support.constant'],
+			settings: { foreground: '#a3a3a3' },
+		},
+		{
+			scope: ['entity.name.function', 'support.function', 'meta.function-call'],
+			settings: { foreground: '#e8e8e8' },
+		},
+		{
+			scope: ['variable', 'variable.other', 'entity.name.variable'],
+			settings: { foreground: '#d4d4d4' },
+		},
+		{
+			scope: ['entity.name.type', 'support.type', 'support.class'],
+			settings: { foreground: '#cfcfcf' },
+		},
+		{
+			scope: ['punctuation', 'meta.brace', 'keyword.operator'],
+			settings: { foreground: '#9a9a9a' },
+		},
+	],
+};
+
 export default defineConfig({
 	site,
 	base,
@@ -37,5 +83,8 @@ export default defineConfig({
 			],
 			rehypeKatex,
 		],
+		shikiConfig: {
+			theme: monochromeCodeTheme,
+		},
 	},
 });

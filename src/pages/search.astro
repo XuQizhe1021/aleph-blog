@@ -158,14 +158,14 @@ import Layout from '../layouts/Layout.astro';
 		padding: 0 14px;
 		border-radius: 999px;
 		border: 1px solid var(--border);
-		background: color-mix(in oklab, var(--panel-strong), transparent 10%);
+		background: var(--panel-strong);
 		color: var(--text);
 		outline: none;
 	}
 
 	.input:focus {
-		border-color: color-mix(in oklab, var(--accent), var(--border) 20%);
-		box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent), transparent 86%);
+		border-color: var(--muted);
+		box-shadow: 0 0 0 4px rgba(128, 128, 128, 0.14);
 	}
 
 	.hint {
@@ -209,7 +209,7 @@ import Layout from '../layouts/Layout.astro';
 
 	:global(.search-results .post-title:hover) {
 		text-decoration: underline;
-		text-decoration-color: color-mix(in oklab, var(--accent), transparent 55%);
+		text-decoration-color: var(--muted);
 	}
 
 	:global(.search-results .post-sub) {

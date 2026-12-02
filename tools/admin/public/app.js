@@ -69,12 +69,6 @@ const fieldHelpMap = {
 	'site_texts.linksPageIntro': ['链接页简介', '数字名片页说明文字'],
 	'site_theme_tweaks.viewTransitionDurationMs': ['切换动画时长(ms)', '页面过渡动画持续时长'],
 	'site_theme_tweaks.viewTransitionEasing': ['切换动画曲线', '例如 ease / linear / ease-in-out'],
-	'site_theme_tweaks.cursorNormalLight': ['浅色正常态鼠标', '默认状态使用的 CSS cursor 值'],
-	'site_theme_tweaks.cursorNormalDark': ['深色正常态鼠标', '默认状态使用的 CSS cursor 值'],
-	'site_theme_tweaks.cursorClickLight': ['浅色点击态鼠标', '按钮、链接等交互态使用的 cursor 值'],
-	'site_theme_tweaks.cursorClickDark': ['深色点击态鼠标', '按钮、链接等交互态使用的 cursor 值'],
-	'site_theme_tweaks.cursorLoadingLight': ['浅色加载态鼠标', '页面切换和加载阶段使用的 cursor 值'],
-	'site_theme_tweaks.cursorLoadingDark': ['深色加载态鼠标', '页面切换和加载阶段使用的 cursor 值'],
 	'site_theme_tweaks.greetingMorningEndHour': ['早晨截止小时', '小时范围 1-23'],
 	'site_theme_tweaks.greetingNoonEndHour': ['中午截止小时', '小时范围 1-23'],
 	'site_theme_tweaks.greetingAfternoonEndHour': ['下午截止小时', '小时范围 1-23'],
@@ -331,12 +325,6 @@ function buildSettingsTextsCards() {
 	const tweakPaths = [
 		'site_theme_tweaks.viewTransitionDurationMs',
 		'site_theme_tweaks.viewTransitionEasing',
-		'site_theme_tweaks.cursorNormalLight',
-		'site_theme_tweaks.cursorNormalDark',
-		'site_theme_tweaks.cursorClickLight',
-		'site_theme_tweaks.cursorClickDark',
-		'site_theme_tweaks.cursorLoadingLight',
-		'site_theme_tweaks.cursorLoadingDark',
 		'site_theme_tweaks.greetingMorningEndHour',
 		'site_theme_tweaks.greetingNoonEndHour',
 		'site_theme_tweaks.greetingAfternoonEndHour',
@@ -357,53 +345,9 @@ function buildSettingsTextsCards() {
 		.join('');
 	const collapseHelp = getFieldHelp('site_theme_tweaks.sidebarDefaultCollapsed');
 	const collapseBody = `<label class="settings-row"><div class="label">${collapseHelp.label}</div><div class="hint">${collapseHelp.desc}</div><div class="muted settings-key">site_theme_tweaks.sidebarDefaultCollapsed</div><label class="settings-switch"><input type="checkbox" data-settings-path="site_theme_tweaks.sidebarDefaultCollapsed" ${getByPath(settingsDraft, 'site_theme_tweaks.sidebarDefaultCollapsed') ? 'checked' : ''} /><span>启用</span></label></label>`;
-	const cursorUploaderBody = `
-		<div class="settings-group">
-			<div class="settings-group-title">鼠标皮肤上传</div>
-			<div class="hint">上传后会自动重命名并覆盖到固定路径，可选择上传后直接推送仓库。</div>
-			<div class="table">
-				<div class="table-row">
-					<div class="name">浅色-正常态</div>
-					<div class="muted">normal/light</div>
-					<div class="muted">当前：${String(getByPath(settingsDraft, 'site_theme_tweaks.cursorNormalLight') ?? 'auto')}</div>
-					<div class="inline"><button class="btn" type="button" data-cursor-upload data-cursor-shape="normal" data-cursor-theme="light">上传</button></div>
-				</div>
-				<div class="table-row">
-					<div class="name">浅色-点击态</div>
-					<div class="muted">click/light</div>
-					<div class="muted">当前：${String(getByPath(settingsDraft, 'site_theme_tweaks.cursorClickLight') ?? 'pointer')}</div>
-					<div class="inline"><button class="btn" type="button" data-cursor-upload data-cursor-shape="click" data-cursor-theme="light">上传</button></div>
-				</div>
-				<div class="table-row">
-					<div class="name">浅色-加载态</div>
-					<div class="muted">loading/light</div>
-					<div class="muted">当前：${String(getByPath(settingsDraft, 'site_theme_tweaks.cursorLoadingLight') ?? 'progress')}</div>
-					<div class="inline"><button class="btn" type="button" data-cursor-upload data-cursor-shape="loading" data-cursor-theme="light">上传</button></div>
-				</div>
-				<div class="table-row">
-					<div class="name">深色-正常态</div>
-					<div class="muted">normal/dark</div>
-					<div class="muted">当前：${String(getByPath(settingsDraft, 'site_theme_tweaks.cursorNormalDark') ?? 'auto')}</div>
-					<div class="inline"><button class="btn" type="button" data-cursor-upload data-cursor-shape="normal" data-cursor-theme="dark">上传</button></div>
-				</div>
-				<div class="table-row">
-					<div class="name">深色-点击态</div>
-					<div class="muted">click/dark</div>
-					<div class="muted">当前：${String(getByPath(settingsDraft, 'site_theme_tweaks.cursorClickDark') ?? 'pointer')}</div>
-					<div class="inline"><button class="btn" type="button" data-cursor-upload data-cursor-shape="click" data-cursor-theme="dark">上传</button></div>
-				</div>
-				<div class="table-row">
-					<div class="name">深色-加载态</div>
-					<div class="muted">loading/dark</div>
-					<div class="muted">当前：${String(getByPath(settingsDraft, 'site_theme_tweaks.cursorLoadingDark') ?? 'progress')}</div>
-					<div class="inline"><button class="btn" type="button" data-cursor-upload data-cursor-shape="loading" data-cursor-theme="dark">上传</button></div>
-				</div>
-			</div>
-		</div>
-	`;
 	return [
 		{ id: 'texts-文案配置', title: '文案配置', desc: '用于页面文案与提示信息配置。', body: `<div class="settings-group">${textBody}</div>` },
-		{ id: 'texts-视觉参数', title: '视觉参数', desc: '用于动画、光标、时段边界等参数配置。', body: `<div class="settings-group">${tweakBody}${collapseBody}</div>${cursorUploaderBody}` },
+		{ id: 'texts-视觉参数', title: '视觉参数', desc: '用于动画、时段边界等参数配置。', body: `<div class="settings-group">${tweakBody}${collapseBody}</div>` },
 	];
 }
 
@@ -602,18 +546,6 @@ async function uploadReward(file) {
 	return data;
 }
 
-async function uploadCursorSkin(file, shape, theme) {
-	const form = new FormData();
-	form.append('file', file);
-	form.append('shape', shape);
-	form.append('theme', theme);
-	const resp = await fetch(baseUrl('/api/cursor-skins'), { method: 'POST', body: form });
-	const data = await resp.json();
-	if (!resp.ok) throw new Error(data.error || 'upload_cursor_skin_failed');
-	if (data?.settings) settingsDraft = clone(data.settings);
-	return data;
-}
-
 $list?.addEventListener('click', (e) => {
 	const el = e.target?.closest?.('[data-slug]');
 	const slug = el?.getAttribute?.('data-slug');
@@ -786,49 +718,6 @@ function showRewardUploadModal(file) {
 	});
 }
 
-function showCursorUploadModal(shape, theme) {
-	const shapeLabel = shape === 'normal' ? '正常态' : shape === 'click' ? '点击态' : '加载态';
-	const themeLabel = theme === 'light' ? '浅色主题' : '深色主题';
-	openModal({
-		title: '上传鼠标皮肤',
-		bodyHtml: `
-			<div class="row">
-				<div class="label">目标槽位</div>
-				<div class="muted">${themeLabel} / ${shapeLabel}</div>
-				<div class="hint">文件会自动重命名为 cursor-${shape}-${theme}.* 并覆盖同槽位旧文件。</div>
-			</div>
-			<div class="row">
-				<div class="label">选择文件</div>
-				<input class="input" id="cursor-upload-file" type="file" accept="image/*,.cur,.ani" />
-			</div>
-			<div class="row">
-				<label class="inline muted">
-					<input type="checkbox" id="cursor-autopublish" />
-					上传后自动发布到 GitHub（会执行 git commit + git push）
-				</label>
-			</div>
-		`,
-		actionsHtml: `
-			<button class="btn" id="cursor-upload-cancel" type="button">取消</button>
-			<button class="btn" id="cursor-upload-confirm" type="button">确认上传</button>
-		`,
-	});
-	$('cursor-upload-cancel')?.addEventListener('click', () => closeModal());
-	$('cursor-upload-confirm')?.addEventListener('click', async () => {
-		const file = $('cursor-upload-file')?.files?.[0];
-		if (!file) return alert('请先选择鼠标皮肤文件');
-		try {
-			const autoPublish = $('cursor-autopublish')?.checked ?? false;
-			await uploadCursorSkin(file, shape, theme);
-			closeModal();
-			renderSettingsAll();
-			if (autoPublish) await publishSite();
-		} catch (e) {
-			alert(String(e?.message || e));
-		}
-	});
-}
-
 document.querySelectorAll('[data-tree-item]').forEach((btn) => {
 	btn.addEventListener('click', () => {
 		const page = btn.getAttribute('data-admin-page');
@@ -851,14 +740,6 @@ document.querySelectorAll('[data-tree-toggle]').forEach((btn) => {
 });
 
 [$settingsSingle].forEach((el) => {
-	el?.addEventListener('click', (ev) => {
-		const uploadBtn = ev.target?.closest?.('[data-cursor-upload]');
-		if (!uploadBtn) return;
-		const shape = uploadBtn.getAttribute('data-cursor-shape');
-		const theme = uploadBtn.getAttribute('data-cursor-theme');
-		if (!shape || !theme) return;
-		showCursorUploadModal(shape, theme);
-	});
 	el?.addEventListener('input', (ev) => syncInputToDraft(ev.target));
 	el?.addEventListener('change', (ev) => syncInputToDraft(ev.target));
 });

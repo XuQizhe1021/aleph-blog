@@ -71,7 +71,7 @@ const latestUpdateText = latestUpdateTs
 			<div class="cats">
 				{categories.length ? (
 					categories.map((c, i) => (
-						<a class="cat panel spot" href={withBase(`/categories/${encodeURIComponent(c.category)}`)}>
+						<a class="cat panel" href={withBase(`/categories/${encodeURIComponent(c.category)}`)}>
 							<span class="cat-rank">{String(i + 1).padStart(2, '0')}</span>
 							<span class="cat-name">{c.category}</span>
 							<span class="cat-count muted">{c.count} 篇</span>
@@ -92,17 +92,6 @@ const latestUpdateText = latestUpdateTs
 		gap: 18px;
 		position: relative;
 		overflow: hidden;
-	}
-
-	/* 首页头部加入一层极淡的渐变光晕，作为视觉锚点。 */
-	.hero::before {
-		content: '';
-		position: absolute;
-		inset: 0;
-		pointer-events: none;
-		background:
-			radial-gradient(circle at 8% 0%, color-mix(in oklab, var(--accent), transparent 82%), transparent 42%),
-			radial-gradient(circle at 96% 20%, color-mix(in oklab, var(--accent2), transparent 86%), transparent 46%);
 	}
 
 	.hero > * {
@@ -138,9 +127,9 @@ const latestUpdateText = latestUpdateTs
 
 	.stat {
 		padding: 14px 16px;
-		border-radius: 14px;
+		border-radius: 12px;
 		border: 1px solid var(--border);
-		background: color-mix(in oklab, var(--panel-strong), transparent 26%);
+		background: var(--panel-strong);
 		display: grid;
 		gap: 4px;
 	}
@@ -202,14 +191,14 @@ const latestUpdateText = latestUpdateTs
 	}
 
 	.cat:hover {
-		border-color: color-mix(in oklab, var(--accent), var(--border) 30%);
+		border-color: var(--muted);
 		text-decoration: none;
 	}
 
 	.cat-rank {
 		font-size: 12px;
 		font-weight: 800;
-		color: color-mix(in oklab, var(--accent), var(--muted) 20%);
+		color: var(--muted);
 		font-variant-numeric: tabular-nums;
 	}
 

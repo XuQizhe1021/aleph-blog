@@ -6,7 +6,6 @@
     "visual": {
       "dynamicFooterGreeting": true,
       "festivalEffect": false,
-      "customCursor": true,
       "viewTransitions": true
     },
     "content": {
@@ -49,8 +48,6 @@
   "site_theme_tweaks": {
     "viewTransitionDurationMs": 260,
     "viewTransitionEasing": "ease",
-    "cursorLight": "auto",
-    "cursorDark": "auto",
     "greetingMorningEndHour": 11,
     "greetingNoonEndHour": 14,
     "greetingAfternoonEndHour": 18,

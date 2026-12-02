@@ -91,8 +91,7 @@ const visible = headings.filter((h) => h.depth >= 2 && h.depth <= 4);
 		position: sticky;
 		top: var(--site-header-height, 72px);
 		z-index: 90;
-		background: color-mix(in oklab, var(--panel-strong), transparent 20%);
-		backdrop-filter: blur(16px);
+		background: var(--panel);
 	}
 
 	.toc-drawer-head {
@@ -173,14 +172,13 @@ const visible = headings.filter((h) => h.depth >= 2 && h.depth <= 4);
 			padding: 0 14px;
 			border-radius: 999px;
 			border: 1px solid var(--border);
-			background: color-mix(in oklab, var(--panel-strong), transparent 20%);
-			backdrop-filter: blur(16px);
+			background: var(--panel-strong);
 			color: var(--text);
 			cursor: pointer;
 		}
 
 		.toc-float-btn:hover {
-			border-color: color-mix(in oklab, var(--accent), var(--border) 35%);
+			border-color: var(--muted);
 		}
 
 		.toc-float-panel {
@@ -194,8 +192,7 @@ const visible = headings.filter((h) => h.depth >= 2 && h.depth <= 4);
 			display: grid;
 			grid-template-rows: auto 1fr;
 			gap: 10px;
-			background: color-mix(in oklab, var(--panel-strong), transparent 20%);
-			backdrop-filter: blur(16px);
+			background: var(--panel);
 			overflow: hidden;
 			opacity: 0;
 			transform: translateY(10px);
@@ -254,7 +251,7 @@ const visible = headings.filter((h) => h.depth >= 2 && h.depth <= 4);
 	a:hover {
 		color: var(--text);
 		text-decoration: underline;
-		text-decoration-color: color-mix(in oklab, var(--accent), transparent 55%);
+		text-decoration-color: var(--muted);
 	}
 
 	a.is-active {
